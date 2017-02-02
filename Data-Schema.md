@@ -61,52 +61,52 @@ The `content` property is any valid JSON node (e.g., null, object, array, string
 
 ```json
 {
-	// Any one of these properties could be null or non-existent
-	"principalId": "0001234567",
-	"emailNotification": "immediate",
-    "notifyPrimaryDelegation": true,
-    "notifySecondaryDelegation": true,
-    "openNewWindow": true,
-    "showActionRequested": true,
-    "showDateCreated": true,
-    "showDocumentStatus": true,
-    "showAppDocStatus": false,
-    "showDocType": true,
-	"showInitiator": true,
-    "showDocTitle": true,
-    "showWorkgroupRequest": true,
-    "showDelegator": true,
-    "showClearFyi": true,
-    "pageSize": 10,
-    "refreshRate": 15,
-    "colorSaved": "white",
-    "colorInitiated": null,
-    "colorDisapproved": "red",
-    "colorEnroute": "yellow",
-    "colorApproved": "slate",
-    "colorFinal": "tan",
-    "colorDisapproveCancel": "blue",
-    "colorProcessed": "purple",
-    "colorException": "pink",
-    "colorCanceled": "aqua", 
-    "delegatorFilter": "Secondary Delegators on Action List Page",
-    "useOutbox": false,
-    "showDateApproved": false,
-    "showCurrentNode": true,
-    "primaryDelegateFilter": "Primary Delegates on Action List Page",
-    "notifyAcknowledge": false,
-    "notifyApprove": false,
-    "notifyCompelte": false,
-    "notifyFYI": false,
-    "documentTypeNotificationPreferences": "",
-    "documentTypeNotificationPreferenceMap": [
-    	{
-    		"documentTypeName": "Document Type",
-    		"documentTypeNotificationPreference": "daily"
-    	}
-	]
+  "principalId": "0001234567",
+  "emailNotification": "immediate",
+  "notifyPrimaryDelegation": true,
+  "notifySecondaryDelegation": true,
+  "openNewWindow": true,
+  "showActionRequested": true,
+  "showDateCreated": true,
+  "showDocumentStatus": true,
+  "showAppDocStatus": false,
+  "showDocType": true,
+  "showInitiator": true,
+  "showDocTitle": true,
+  "showWorkgroupRequest": true,
+  "showDelegator": true,
+  "showClearFyi": true,
+  "pageSize": 10,
+  "refreshRate": 15,
+  "colorSaved": "white",
+  "colorInitiated": null,
+  "colorDisapproved": "red",
+  "colorEnroute": "yellow",
+  "colorApproved": "slate",
+  "colorFinal": "tan",
+  "colorDisapproveCancel": "blue",
+  "colorProcessed": "purple",
+  "colorException": "pink",
+  "colorCanceled": "aqua", 
+  "delegatorFilter": "Secondary Delegators on Action List Page",
+  "useOutbox": false,
+  "showDateApproved": false,
+  "showCurrentNode": true,
+  "primaryDelegateFilter": "Primary Delegates on Action List Page",
+  "notifyAcknowledge": false,
+  "notifyApprove": false,
+  "notifyCompelte": false,
+  "notifyFYI": false,
+  "documentTypeNotificationPreferences": "",
+  "documentTypeNotificationPreferenceMap": [
+    {
+      "documentTypeName": "Document Type",
+      "documentTypeNotificationPreference": "daily"
+    }
+  ]
 }
 ```
+* Any one of these properties could be null or non-existent
 * `refreshRate` is in minutes
 * Valid color values include null, "aqua", "blue", "green", "orange", "pink", "purple", "red", "slate", "tan", and "white"
 * `delegatorFilter` is either "Secondary Delegators on Action List Page" or "Primary Delegators only on Filter Page"
