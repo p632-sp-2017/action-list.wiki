@@ -1,28 +1,50 @@
 All of these schema are preliminary and subject to change.
 
 # Action Request
-
 ```json
 {
-  "actionRequestId": "123456789",
-  "actionRequestCode": "A",
-  "processInstanceId": "456789012",
-  "requestPrincipalId": "789012345",
-  "requestGroupId": "84951548",
-  "dateCreated": "2017-01-01T10:15:32.456",
-  "_links" : {
-    "self" : {
-      "href" : "https://wrkflw.apps-test.iu.edu/processInstances/456789012/actions/123456789"
+  "id": "12345",
+  "processInstanceId": "23456",
+  "processType": {
+    "name": "SomeProcess",
+    "label": "Some Process"
+  },
+  "title": "Hello, world!",
+  "processInstanceStatus": {
+    "code": "R",
+    "label": "Enroute",
+  },
+  "actionRequested": {
+    "code": "A",
+    "label": "Approve"
+  },
+  "initiator": "Francis Fernandez",
+  "delegator": "Eric Westfall",
+  "group": "ESI Developers",
+  "routeNodes": [ "Manager Approval" ],
+  "lastApprovedDate": "2017-02-03T11:30:00",
+  "creationDate": "2017-02-03T12:00:00",
+  "_links": {
+    "self": {
+      "href": "https://workflow.iu.edu/actions/12345"
     },
-    "processInstance" : {
-      "href" : "https://wrkflw.apps-test.iu.edu/processInstances/123456789"
+    "actionList": {
+      "href": "https://workflow.iu.edu/actions"
     },
+    "processInstance": {
+      "href": "https://workflow.iu.edu/processInstances/23456/open"
+    },
+    "log": {
+      "href": "https://workflow.iu.edu/processInstances/23456/log"
+    },
+    "initiator": {
+      "href": "https://people.iu.edu/fraferna"
+    },
+  }
 }
 ```
-The `actionRequestCode` property is a single-letter code for the type of action requested that will need to be translated to human-readable request types
 
 # Process Instance
-
 ```json
 {
   "id" : "123456789",
@@ -57,57 +79,39 @@ The `actionRequestCode` property is a single-letter code for the type of action 
 ```
 The `content` property is any valid JSON node (e.g., null, object, array, string, number)
 
-# User Options
+# Preferences
 
 ```json
 {
-  "principalId": "0001234567",
-  "emailNotification": "immediate",
-  "notifyPrimaryDelegation": true,
-  "notifySecondaryDelegation": true,
-  "openNewWindow": true,
-  "showActionRequested": true,
-  "showDateCreated": true,
-  "showDocumentStatus": true,
-  "showAppDocStatus": false,
-  "showDocType": true,
-  "showInitiator": true,
-  "showDocTitle": true,
-  "showWorkgroupRequest": true,
-  "showDelegator": true,
-  "showClearFyi": true,
   "pageSize": 10,
   "refreshRate": 15,
-  "colorSaved": "white",
-  "colorInitiated": null,
-  "colorDisapproved": "red",
-  "colorEnroute": "yellow",
-  "colorApproved": "slate",
-  "colorFinal": "tan",
-  "colorDisapproveCancel": "blue",
-  "colorProcessed": "purple",
-  "colorException": "pink",
-  "colorCanceled": "aqua", 
-  "delegatorFilter": "Secondary Delegators on Action List Page",
-  "useOutbox": false,
-  "showDateApproved": false,
-  "showCurrentNode": true,
-  "primaryDelegateFilter": "Primary Delegates on Action List Page",
-  "notifyAcknowledge": false,
-  "notifyApprove": false,
-  "notifyCompelte": false,
-  "notifyFYI": false,
-  "documentTypeNotificationPreferences": "",
-  "documentTypeNotificationPreferenceMap": [
-    {
-      "documentTypeName": "Document Type",
-      "documentTypeNotificationPreference": "daily"
+  "showPrimaryDelegations": true,
+  "showSecondaryDelegations": false,
+  "showSummary": true,
+  "showFilters": true,
+  "columns": [
+    { "name": "processInstanceId", "title": "Process Instance", "link": "processInstance" },
+    { "name": "processType", "title": "Process Type" },
+    { "name": "title", "title": "Title" },
+    { "name": "log", "title": "Log", "icon": "log", "link": "log" }
+  ],
+  "colors": {
+    "S": "red",
+    "A": "orange"
+  },
+  "notifications": {
+    "defaultFrequency": "immediate",
+    "primaryDelegation": true,
+    "secondaryDelegation": false,
+    "approval": true,
+    "complete": true,
+    "acknowledge": true,
+    "fyi": false,
+    "processTypeOverrides": {
+      "Some Process": "daily"
     }
-  ]
+  }
 }
 ```
-* Any one of these properties could be null or non-existent
 * `refreshRate` is in minutes
 * Valid color values include null, "aqua", "blue", "green", "orange", "pink", "purple", "red", "slate", "tan", and "white"
-* `delegatorFilter` is either "Secondary Delegators on Action List Page" or "Primary Delegators only on Filter Page"
-* `primaryDelegateFilter` is either "Primary Delegates on Action List Page", or "Primary Delegates only on Filter Page"
