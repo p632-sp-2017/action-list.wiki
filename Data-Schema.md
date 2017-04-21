@@ -115,3 +115,11 @@ The `content` property is any valid JSON node (e.g., null, object, array, string
 ```
 * `refreshRate` is in minutes
 * Valid color values include null, "aqua", "blue", "green", "orange", "pink", "purple", "red", "slate", "tan", and "white"
+* Valid statuses (and their associated code) are:
+|Status   |Code |
+|---------|:---:|
+|Preroute |P    |
+|Enroute  |R    |
+|Completed|C    |
+|Aborted  |A    |
+|Suspended|S    |
