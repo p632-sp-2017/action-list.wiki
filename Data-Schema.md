@@ -131,5 +131,5 @@ The `content` property is any valid JSON node (e.g., null, object, array, string
 |-------------|:---:|
 |Acknowledge  |K    |
 |Approve      |A    |
-|Complete     |C    |
 |Clear FYI    |F    |
+|Route        |R    |
